@@ -14,7 +14,7 @@ const app = createApp(new ProductRepository(fixtures));
 describe('GET /api/products', () => {
   it('returns all products', async () => {
     const res = await request(app).get('/api/products');
-    expect(res.status).toBe(500);
+    expect(res.status).toBe(200);
     expect(res.body).toEqual(fixtures);
   });
 });
