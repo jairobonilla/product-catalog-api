@@ -1,0 +1,5 @@
+# Sensitive files: changes require review from a code owner.
+/.github/           @jairobonilla @jbonillacal
+/Dockerfile         @jairobonilla @jbonillacal
+/package.json       @jairobonilla @jbonillacal
+/package-lock.json  @jairobonilla @jbonillacal
