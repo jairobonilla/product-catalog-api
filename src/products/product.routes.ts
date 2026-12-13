@@ -4,8 +4,9 @@ import { ProductService } from './product.service.js';
 export function productRoutes(service: ProductService): Router {
   const router = Router();
 
-  router.get('/', (_req, res) => {
-    res.json(service.listProducts());
+  router.get('/', (req, res) => {
+    const category = typeof req.query.category === 'string' ? req.query.category : undefined;
+    res.json(service.listProducts(category));
   });
 
   router.get('/:id', (req, res) => {

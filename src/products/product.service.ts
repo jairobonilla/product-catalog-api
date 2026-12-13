@@ -4,8 +4,13 @@ import { ProductRepository } from './product.repository.js';
 export class ProductService {
   constructor(private readonly repository: ProductRepository) {}
 
-  listProducts(): Product[] {
-    return this.repository.findAll();
+  listProducts(category?: string): Product[] {
+    const products = this.repository.findAll();
+    if (category) {
+      const upperCategory = category.toUpperCase();
+      return products.filter((product) => product.category.toUpperCase() === upperCategory);
+    }
+    return products;
   }
 
   getProduct(id: string): Product | undefined {

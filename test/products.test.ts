@@ -17,6 +17,40 @@ describe('GET /api/products', () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual(fixtures);
   });
+
+  describe('with category query parameter', () => {
+    it('returns only products belonging to the requested category (exact match)', async () => {
+      const res = await request(app).get('/api/products?category=DOG');
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual([fixtures[0]]);
+    });
+
+    it('performs case-insensitive matching', async () => {
+      const resLower = await request(app).get('/api/products?category=dog');
+      expect(resLower.status).toBe(200);
+      expect(resLower.body).toEqual([fixtures[0]]);
+
+      const resMixed = await request(app).get('/api/products?category=DoG');
+      expect(resMixed.status).toBe(200);
+      expect(resMixed.body).toEqual([fixtures[0]]);
+    });
+
+    it('returns an empty list when no products match', async () => {
+      const resEmpty = await request(app).get('/api/products?category=SMALL_PET');
+      expect(resEmpty.status).toBe(200);
+      expect(resEmpty.body).toEqual([]);
+
+      const resUnknown = await request(app).get('/api/products?category=UNKNOWN');
+      expect(resUnknown.status).toBe(200);
+      expect(resUnknown.body).toEqual([]);
+    });
+
+    it('ignores invalid query format (e.g. array of categories) and returns all products', async () => {
+      const resArray = await request(app).get('/api/products?category=DOG&category=CAT');
+      expect(resArray.status).toBe(200);
+      expect(resArray.body).toEqual(fixtures);
+    });
+  });
 });
 
 describe('GET /api/products/:id', () => {

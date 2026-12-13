@@ -54,10 +54,20 @@ Base path: `/api/products`. All responses are JSON.
 
 ### `GET /api/products`
 
-Returns all products.
+Returns all products, optionally filtered by category.
+
+#### Query Parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `category` | string | No | Filters products by category. The match is case-insensitive (e.g. `dog`, `DOG`). |
 
 ```bash
+# Get all products
 curl http://localhost:8080/api/products
+
+# Get only products in the DOG category
+curl http://localhost:8080/api/products?category=DOG
 ```
 
 `200 OK`
@@ -67,6 +77,8 @@ curl http://localhost:8080/api/products
   { "id": "1", "name": "Chicken Recipe Dry Dog Food", "description": "Adult dry dog food, 15 lb bag.", "category": "DOG", "price": 39.99 }
 ]
 ```
+
+*Note: If no products match the requested category, an empty list `[]` is returned.*
 
 ### `GET /api/products/{id}`
 
